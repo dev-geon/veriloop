@@ -1,16 +1,15 @@
 {
   "name": "veriloop",
-  "version": "0.21.0",
-  "description": "Strict-blind review of AI-written changes with evidence-grounded repair designs across regression, performance, cloud cost, readability, and repository conventions, plus a specification-grounded develop→review→fix loop with late-bound holdout gates.",
+  "version": "1.0.0",
+  "description": "Spec-first development for AI agents: confirm the spec and its acceptance tests with the user, let a cheaper worker model implement until the tests pass, and review only high-risk changes across consistency, performance and cost, security, spec fidelity, and compatibility.",
   "author": {
     "name": "bgun42"
   },
   "keywords": [
+    "specification",
+    "acceptance-tests",
     "code-review",
     "agent",
-    "regression",
-    "performance",
-    "cloud-cost",
-    "cosmos-db"
+    "model-routing"
   ]
 }

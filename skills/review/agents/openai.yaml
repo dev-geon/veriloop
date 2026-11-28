@@ -1,0 +1,4 @@
+interface:
+  display_name: "Veriloop Review"
+  short_description: "Review a change across five lenses"
+  default_prompt: "Use $review to review the current diff before I commit it."

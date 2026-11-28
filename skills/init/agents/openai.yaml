@@ -1,0 +1,4 @@
+interface:
+  display_name: "Veriloop Init"
+  short_description: "Choose the worker and reviewer models"
+  default_prompt: "Use $init to set up Veriloop's worker and reviewer models for this repository."

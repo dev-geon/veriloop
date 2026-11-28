@@ -1,2 +1,2 @@
-# Evals hash fixture bytes, so checkouts must not convert line endings.
+# Keep LF line endings so shell scripts and test fixtures behave the same on every OS.
 * text=auto eol=lf
