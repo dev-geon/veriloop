@@ -5,7 +5,7 @@
 
 # Veriloop
 
-Codex와 Claude Code에서 쓰는 **명세 우선 개발** 플러그인입니다.
+Claude Code에서 쓰는 **명세 우선 개발** 플러그인입니다.
 
 요즘 에이전트는 무엇을 만들지 정확히 알면 구현을 잘합니다. 그래서 Veriloop은 거기에 힘을 씁니다. 코드를 쓰기 전에 사용자와 결정을 모두 정하고, 합의한 동작을 수용 테스트로 만듭니다. 그다음 싼 작업자 모델이 테스트가 통과할 때까지 구현하고, 위험한 변경만 리뷰합니다.
 
@@ -68,15 +68,6 @@ Codex와 Claude Code에서 쓰는 **명세 우선 개발** 플러그인입니다
 
 ## 설치
 
-### Codex
-
-```bash
-codex plugin marketplace add dev-geon/veriloop
-codex plugin add veriloop@veriloop
-```
-
-### Claude Code
-
 ```text
 /plugin marketplace add dev-geon/veriloop
 /plugin install veriloop@veriloop
@@ -90,6 +81,7 @@ codex plugin add veriloop@veriloop
 - 수용 테스트를 명세와 함께 쓰고 확정합니다. 구현 단계는 이를 바꿀 수 없습니다.
 - 작업자 모델이 구현하고, 세션 모델은 명령으로 결과를 확인합니다.
 - 리뷰는 위험 높은 변경에만 1회, 새로 정의한 5개 관점으로 합니다.
+- Codex 지원을 없앴습니다. Veriloop은 Claude Code 전용 플러그인입니다.
 - strict blind 모드, 지적 원장, 3회 반복 루프, 최종 게이트, 실행 보관, JSON 스키마, 보조 스크립트, 진행 기록을 없앴습니다. `.agent-review/`는 더 이상 쓰지 않고 설정은 `.veriloop.json`에 둡니다.
 
 ## 저장소 구조

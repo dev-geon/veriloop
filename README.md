@@ -5,7 +5,7 @@
 
 # Veriloop
 
-**Spec-first development** for Codex and Claude Code.
+**Spec-first development** for Claude Code.
 
 Agents now implement well when they know exactly what to build. Veriloop spends its
 effort there: it settles every decision with you and turns the agreed behavior into
@@ -80,15 +80,6 @@ repeated review. See [`evals/bench`](evals/bench/README.md).
 
 ## Install
 
-### Codex
-
-```bash
-codex plugin marketplace add dev-geon/veriloop
-codex plugin add veriloop@veriloop
-```
-
-### Claude Code
-
 ```text
 /plugin marketplace add dev-geon/veriloop
 /plugin install veriloop@veriloop
@@ -103,6 +94,7 @@ codex plugin add veriloop@veriloop
 - Acceptance tests are written and confirmed with the spec; the build cannot change them.
 - The worker model implements; the session model checks with commands.
 - Review runs once, only for high-risk changes, across five redefined lenses.
+- Codex support is dropped; Veriloop is a Claude Code plugin.
 - Removed: strict blind mode, the findings ledger, the three-iteration loop, the final
   gate, run archives, JSON schemas, helper scripts, and progress records.
   `.agent-review/` is no longer used; configuration lives in `.veriloop.json`.

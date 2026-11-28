@@ -1,4 +1,0 @@
-interface:
-  display_name: "Veriloop Spec"
-  short_description: "Write a spec and its acceptance tests"
-  default_prompt: "Use $spec to write and confirm the specification and acceptance tests for this change."
