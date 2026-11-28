@@ -1,6 +1,7 @@
 #!/bin/bash
 # Behavioral benchmark: implement a task's docs/spec.md, then grade with hidden tests.
 # usage: evals/bench/run_arm.sh <build|solo> <ledger|slots|cache> [out_dir]
+# Set PLUGIN_DIR to load an unreleased checkout (e.g. PLUGIN_DIR=$PWD).
 # Needs `claude` on PATH and a python3 with pytest. Uses real model calls.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -14,6 +15,7 @@ case $arm in
   solo)  P="Implement docs/spec.md. $COMMON Do not use any skills or subagents."; EXTRA=(--disallowedTools Skill Agent Task) ;;
   *) echo "unknown arm: $arm" >&2; exit 2 ;;
 esac
+[ -n "${PLUGIN_DIR:-}" ] && EXTRA+=(--plugin-dir "$PLUGIN_DIR")
 start=$(date +%s)
 claude -p "$P" --output-format json --permission-mode bypassPermissions ${EXTRA[@]+"${EXTRA[@]}"} > "$OUT/$arm-$task.claude.json" 2> "$OUT/$arm-$task.err"
 end=$(date +%s)

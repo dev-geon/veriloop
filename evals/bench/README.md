@@ -19,3 +19,7 @@ Results on 2026-11-28 with 0.19.0 (all scored 49/49 hidden tests):
 | 0.19.0 `/veriloop:work` loop | ~19 min | $6.80 |
 | subagent + one review | ~7 min | $2.62 |
 | solo | ~2 min | $0.73 |
+| 1.0.0 `/veriloop:build` (worker = sonnet) | ~7.5 min | $1.71 |
+
+The 1.0.0 build run split its cost about evenly between the session model (Opus) and
+the worker (Sonnet), and left every acceptance test file unchanged.

@@ -38,6 +38,14 @@ those tests pass, and only high-risk changes get a review.
 The first time any skill runs in a repository without `.veriloop.json`, it runs
 `/veriloop:init` first.
 
+Each piece of work keeps three documents in one directory, all in Korean:
+
+| File | Written by | Holds |
+|---|---|---|
+| `IA.md` | spec | purpose, scope, decisions, `AC-<n>` criteria, risk grade |
+| `BUILD.md` | build | changed files, how it works, test cases, per-AC results, what is left |
+| `REVIEW.md` | review | verdict, findings with evidence, lenses that passed, how findings were resolved |
+
 ### The spec is the contract
 
 `/veriloop:spec` writes `IA.md` (in Korean) with purpose, scope, current and target

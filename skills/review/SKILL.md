@@ -87,6 +87,11 @@ Write in Korean; keep the verdict and severity words, code, and paths as they ar
 <관점마다 한 줄: 무엇을 확인했고 왜 문제가 없는지>
 ```
 
+Save the report as `REVIEW.md` next to the spec's `IA.md`, overwriting it on a re-review
+of the same work. Without an `IA.md`, save it where the repository keeps documents, in a
+directory named for the change, and tell the user the path. Also give the verdict and
+the findings in the conversation.
+
 - `Failed`: must not land as is — broken behavior, data loss or corruption, a security
   hole, cost that grows without bound, a broken consumer, a weakened acceptance test.
 - `Warning`: worth fixing, but a person may accept it.
@@ -96,6 +101,6 @@ Write in Korean; keep the verdict and severity words, code, and paths as they ar
 
 Only when the user (or the build skill) asks: fix every `Failed` finding, and a
 `Warning` only when it is safe and in scope or the user asks. Make the smallest coherent
-fix, rerun the relevant tests, and confirm the finding's evidence is gone. Report each
-finding as resolved, or explain why not. Never edit acceptance tests to make a finding
-disappear.
+fix, rerun the relevant tests, and confirm the finding's evidence is gone. Add a
+`### 반영 결과` section to `REVIEW.md` marking each finding resolved, or explaining why
+not. Never edit acceptance tests to make a finding disappear.

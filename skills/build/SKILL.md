@@ -62,18 +62,33 @@ change grew beyond what the spec described. Skip it otherwise, and when the user
 `--no-review`.
 
 Start one subagent on the `reviewer` model and have it follow the `review` skill
-against `IA.md` and the current diff. Send each `Failed` finding to the worker with its
-evidence, then rerun step 2 and confirm yourself that each one is resolved. Do not
-review again. Report `Warning` findings to the user without acting on them.
+against `IA.md` and the current diff; it writes `REVIEW.md` next to `IA.md`. Send each
+`Failed` finding to the worker with its evidence, then rerun step 2 and confirm yourself
+that each one is resolved, and record that in `REVIEW.md`. Do not review again. Report
+`Warning` findings to the user without acting on them.
 
-## 5. Report
+## 5. Write BUILD.md
 
-Report in Korean:
+Write `BUILD.md` next to `IA.md`, in Korean, from what you checked yourself rather than
+from the worker's claims. Overwrite it when the build runs again for the same spec.
 
-- what changed, by file;
-- every `AC-<n>` with Pass, Fail, or Deferred (수동 / 배포 후);
-- the existing test suite result;
-- the review result, or why there was none;
-- anything not done or not verified.
+```
+# 구현: <작업 제목>
+
+## 요약          ← what was built, in one paragraph
+## 변경 파일     ← each changed file and what changed in it
+## 구현 방식     ← how it works; choices the spec left open and what was chosen
+## 테스트 케이스 ← acceptance tests by AC-<n>; tests the worker added, and what each covers
+## 검증 결과     ← every AC-<n> with Pass / Fail / Deferred(수동·배포 후), the existing suite,
+                   lint or type checks, and confirmation the acceptance tests were unchanged
+## 리뷰          ← the review verdict and how each Failed finding was resolved, or why
+                   there was no review (risk grade)
+## 남은 일       ← anything not done or not verified
+```
+
+## 6. Report
+
+Tell the user in Korean where `BUILD.md` (and `REVIEW.md`, if a review ran) is, every
+`AC-<n>` result, and anything not done or not verified.
 
 Do not commit, push, or open a PR unless the user asks.
