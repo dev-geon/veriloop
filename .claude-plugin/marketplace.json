@@ -4,25 +4,24 @@
     "name": "bgun42"
   },
   "metadata": {
-    "description": "Strict-blind, specification-grounded review and repair loops with evidence-grounded repair designs for AI-written code.",
-    "version": "0.19.0"
+    "description": "Spec-first development for AI agents: confirm the spec and its acceptance tests with the user, let a cheaper worker model implement until the tests pass, and review only high-risk changes across consistency, performance and cost, security, spec fidelity, and compatibility.",
+    "version": "1.0.0"
   },
   "plugins": [
     {
       "name": "veriloop",
       "source": "./",
-      "description": "Reviews agent-produced diffs with unique blind reviewers, produces evidence-grounded repair designs, and uses late-bound holdout probes before declaring success.",
-      "version": "0.19.0",
+      "description": "Spec-first development for AI agents: confirm the spec and its acceptance tests with the user, let a cheaper worker model implement until the tests pass, and review only high-risk changes across consistency, performance and cost, security, spec fidelity, and compatibility.",
+      "version": "1.0.0",
       "author": {
         "name": "bgun42"
       },
       "keywords": [
+        "specification",
+        "acceptance-tests",
         "code-review",
         "agent",
-        "regression",
-        "performance",
-        "cloud-cost",
-        "cosmos-db"
+        "model-routing"
       ]
     }
   ]

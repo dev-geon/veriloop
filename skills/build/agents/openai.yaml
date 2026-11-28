@@ -1,0 +1,4 @@
+interface:
+  display_name: "Veriloop Build"
+  short_description: "Implement a confirmed spec until its tests pass"
+  default_prompt: "Use $build to implement the confirmed specification."
