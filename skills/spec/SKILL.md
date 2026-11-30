@@ -66,14 +66,33 @@ paths, and commands as they are.
 ## 현재 동작    ← what the code does today, with file:line
 ## 목표 동작    ← what it must do when done
 ## 결정 사항    ← each decision from step 2 and who made it (user / code)
-## 수용 기준    ← AC-<n>: one observable outcome each, with its test or command
-## 위험 등급    ← 높음 / 보통 / 낮음, the grounds, and the one area where it fails worst
+## 수용 기준    ← one table, | ID | 결과 | 종류 | 검증 |, one row per AC-<n>
+## 위험 등급    ← first line `**등급**: 높음`, `보통`, or `낮음`; then the grounds and
+                  the one area where it fails worst
 ```
 
 Write the committed statements to `references/requirement-quality.md`: permanent
 `AC-<n>` identifiers, one outcome per criterion, no open thresholds ("빠르게",
-"적절히"), no contradictions between sections. A criterion that only a human or a
-deployed environment can check is marked `수동` or `배포 후` and does not block the build.
+"적절히"), no contradictions between sections.
+
+Write 수용 기준 as exactly one table with this header, so the build skill and CI read
+the same thing a person does:
+
+```
+| ID | 결과 | 종류 | 검증 |
+|---|---|---|---|
+| AC-1 | <one observable outcome> | 테스트 | `<path of the acceptance test file>` |
+| AC-2 | <one observable outcome> | 명령 | `<exact command; exit code 0 means pass>` |
+| AC-3 | <one observable outcome> | 수동 | <how a person checks it> |
+| AC-4 | <one observable outcome> | 배포 후 | <how it is checked after deployment> |
+```
+
+- 종류 is `테스트`, `명령`, `수동`, or `배포 후`. Only `테스트` and `명령` block the build;
+  a criterion that only a human or a deployed environment can check is `수동` or `배포 후`.
+- For `테스트`, 검증 is one test file path in backticks, relative to the repository root,
+  with forward slashes. For `명령`, it is one command in backticks that runs from the
+  repository root exactly as written; write `\|` for a pipe so it stays inside the cell.
+- A retired criterion keeps its row and its ID; start 결과 with `(폐기)`.
 
 **Risk grade** decides now whether the build ends with a review, so nobody is asked
 again later:
@@ -88,8 +107,10 @@ again later:
 ## 4. Write the acceptance tests
 
 For every criterion that code can verify, write real test code in the place and style
-this repository already uses, named so the `AC-<n>` it covers is visible. Turn each edge
-case from step 2 into a test too.
+this repository already uses. Put the criterion in the test's name as `AC` followed by
+its number, with at most one `-` or `_` between them (`AC3_ReturnsEmpty`,
+`test_ac3_returns_empty`, `it("AC-3 ...")`), so a tool can find the test for each
+criterion in the file its row names. Turn each edge case from step 2 into a test too.
 
 - Test the outcome through the interface the spec names, not internals an
   implementation may choose differently.
@@ -101,8 +122,8 @@ case from step 2 into a test too.
 - Use only fixtures, mocks, and local services the repository already supports. Never
   a real account, paid service, or shared data.
 
-List the test files in 수용 기준 next to the criteria they cover. A criterion that cannot
-be a test (a build, a lint, a local HTTP call) keeps its exact command.
+Put each test file in the 검증 cell of the criteria it covers. A criterion that cannot
+be a test (a build, a lint, a local HTTP call) is a `명령` row with its exact command.
 
 ## 5. Run them on today's code
 
@@ -114,6 +135,11 @@ something outside the code (a local service, a database, a CLI), confirm it is r
 now. A new-behavior test that already
 passes proves nothing; strengthen it. A test for preserved behavior must pass. Fix any
 check that cannot run before going further.
+
+Then run `python3 ../../scripts/check.py spec <path of IA.md>` (the script path is
+relative to this skill's directory; use `python` where `python3` is not installed) and
+fix what it reports: a malformed table, a test file that does not exist, or a `테스트`
+criterion with no test named for it.
 
 ## 6. Independent check
 
@@ -134,8 +160,17 @@ Bring each finding to the user as a question. Do not patch the spec silently.
 
 Show the user `IA.md`, the acceptance tests, their results on today's code, and the risk
 grade, and ask them to correct and confirm. Only a confirmed spec counts; the tests and
-the grade are part of it. Then state the path of `IA.md` so the build skill can use it.
+the grade are part of it.
+
+Once the user confirms, commit `IA.md` and the acceptance test files together in one
+commit that contains nothing else, following the repository's commit convention. That
+commit is what fixes the tests: from then on a test file listed in 수용 기준 may change
+only in a commit that also changes its `IA.md`, and `check.py guard` fails anything
+else. If the user does not want a commit now, the spec still counts as confirmed, but
+say plainly that its acceptance tests are not protected until it is committed.
+
+Then state the path of `IA.md` so the build skill can use it.
 
 A later change to a confirmed spec goes through the same steps in small form: read the
-affected code, close the decisions with the user, update the tests, rerun step 5, and
-confirm again.
+affected code, close the decisions with the user, update the tests, rerun step 5,
+confirm again, and commit `IA.md` and the changed tests together.

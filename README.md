@@ -52,8 +52,13 @@ Each piece of work keeps three documents in one directory, all in Korean:
 behavior, the decisions you made, `AC-<n>` acceptance criteria, and a **risk grade**. It
 writes each criterion and edge case as a real test, checks that new-behavior tests fail
 on today's code for the right reason, and has an independent reviewer look for missing
-decisions and weak tests before you confirm. Once confirmed, the build may add tests but
-never edit, skip, or weaken the acceptance tests.
+decisions and weak tests before you confirm. On confirmation, `IA.md` and the acceptance
+tests are committed together. After that the build never edits, skips, or weakens the
+acceptance test files, and puts any tests it adds in new files.
+
+Acceptance criteria are one table, `| ID | 결과 | 종류 | 검증 |`. 종류 is `테스트`, `명령`,
+`수동`, or `배포 후`, and each test carries its criterion in its name (`AC3_...`,
+`test_ac3_...`). That fixed shape is what lets CI read the spec without a model.
 
 ### Risk grade decides the review
 
@@ -85,6 +90,27 @@ repeated review. See [`evals/bench`](evals/bench/README.md).
 /plugin install veriloop@veriloop
 ```
 
+## Changes in 1.1.0
+
+1.1.0 fixes the format of a few places in the spec and review documents so CI can check
+them without a model.
+
+- Acceptance criteria are one table, `| ID | 결과 | 종류 | 검증 |`. A `테스트` criterion
+  names its test file; a `명령` criterion gives the exact command.
+- Tests carry their criterion number in their name: `AC3_...`, `test_ac3_...`.
+- On confirmation, `IA.md` and the acceptance tests are committed together. From then on
+  an acceptance test file may change only in a commit that also changes its `IA.md`.
+- The risk grade in `IA.md` starts with the line `**등급**: 높음`, and the applied-findings
+  section of `REVIEW.md` starts with `**미해결 Failed**: 0`.
+- Added `scripts/check.py`: `spec` checks the table and the test for each criterion,
+  `guard` checks that acceptance tests changed only with their spec, and `docs` checks
+  `BUILD.md` and the `REVIEW.md` of a high-risk change. The `spec` and `build` skills and
+  CI use the same script. The helper scripts 1.0.0 removed kept the review loop's
+  records; this one is for CI.
+- An `IA.md` written with 1.0.0 can stay as it is. `guard` skips a spec with no table.
+
+A GitHub Actions example is in [docs/ci.md](docs/ci.md).
+
 ## Changes in 1.0.0
 
 1.0.0 replaces the loop with spec-first development and breaks compatibility with 0.x.
@@ -106,8 +132,10 @@ skills/init     model setup
 skills/spec     spec and acceptance tests (+ references/requirement-quality.md)
 skills/build    implementation by the worker model
 skills/review   five-lens review (+ references/)
+scripts/check.py  model-free checks of specs, acceptance tests, and documents (skills and CI)
+tests/          tests for check.py
 evals/bench     behavioral benchmark with hidden tests
-docs/ci.md      running the acceptance tests in CI
+docs/ci.md      running the checks in CI
 ```
 
 ## License

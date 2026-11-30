@@ -7,7 +7,7 @@ like "quickly" can leave the threshold to whoever reads it. Each of these lets t
 converge on different targets while every one of them follows the spec.
 
 These rules apply to the statements the spec commits to: Scope, Target behavior,
-Constraints, and Acceptance criteria. Current behavior describes the
+Decisions, and Acceptance criteria. Current behavior describes the
 code as it is and is judged by its `file:line` grounding, not by these rules.
 
 The rules are adapted from the requirement characteristics in ISO/IEC/IEEE 29148. Only
@@ -28,11 +28,27 @@ the reference every role and platform uses.
 A criterion states one observable outcome, verified by its own check.
 
 - Split a criterion that joins outcomes ("returns the total **and** logs the request")
-  into one criterion per outcome. A failure must point at one requirement, 
+  into one criterion per outcome. A failure must point at one requirement.
 - A single outcome with a compound condition ("when the fleet is empty and the year is
   closed, returns zero") is still one criterion.
-- Several criteria may share a test command when each passes a filter, name, or
-  assertion that isolates its own outcome.
+- Several criteria may share a test file when each has a test named for it
+  (`AC3_...`, `test_ac3_...`) that isolates its own outcome.
+
+## The acceptance table
+
+수용 기준 is one table with the header `| ID | 결과 | 종류 | 검증 |`. The build skill and
+`scripts/check.py` read it, so its cells follow fixed rules:
+
+- **ID** is `AC-<n>`, unique in the table.
+- **결과** is the one observable outcome. A retired criterion keeps its row and starts
+  결과 with `(폐기)`; its other cells are not read.
+- **종류** is `테스트` (a test file checks it), `명령` (a command checks it), `수동` (a
+  person checks it), or `배포 후` (only the deployed environment can show it).
+- **검증** for `테스트` is one test file path in backticks, relative to the repository
+  root, with forward slashes. For `명령` it is one command in backticks that runs from the
+  repository root exactly as written and passes with exit code 0; a rule for reading its
+  output belongs in a script the command calls, not in prose. Write `\|` for a pipe.
+  For `수동` and `배포 후` it says how the check is made and where the result is recorded.
 
 ## Words that leave the threshold open
 
@@ -58,11 +74,11 @@ and are not exhaustive.
 Read the committed sections against each other. Each of these is a contradiction:
 
 - Scope excludes something that Target behavior or a criterion requires.
-- Target behavior changes something that Constraints says must not change.
+- Target behavior changes something that Scope says must not change.
 - Two criteria cannot both pass on the same revision.
 - One term is used with two meanings, or two terms name the same thing.
 - A criterion's check exercises behavior that is out of scope.
-- Risk focus names an area the scope excludes.
+- The risk grade names an area the scope excludes.
 
 A contradiction is resolved by asking the user which statement holds, never by quietly
 editing the one that looks wrong.
@@ -80,6 +96,6 @@ Enumerate them only where the work touches them:
   data integrity across a failed write.
 
 A committed property becomes a decision and then an acceptance criterion with a check (or
-a `post_deploy` criterion when only the real environment can measure it). A spec does not
+a `배포 후` criterion when only the real environment can measure it). A spec does not
 get a non-functional section for work that commits to none; an uncommitted property is
 judged by the review lenses, not by the spec.

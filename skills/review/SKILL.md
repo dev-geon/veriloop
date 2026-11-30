@@ -104,5 +104,7 @@ the findings in the conversation.
 Only when the user (or the build skill) asks: fix every `Failed` finding, and a
 `Warning` only when it is safe and in scope or the user asks. Make the smallest coherent
 fix, rerun the relevant tests, and confirm the finding's evidence is gone. Add a
-`### 반영 결과` section to `REVIEW.md` marking each finding resolved, or explaining why
-not. Never edit acceptance tests to make a finding disappear.
+`### 반영 결과` section to `REVIEW.md`. Its first line is `**미해결 Failed**: <n>`, the
+number of `Failed` findings still unresolved, written exactly so because CI reads it;
+below it, mark each finding resolved or explain why not. Never edit acceptance tests to
+make a finding disappear.
