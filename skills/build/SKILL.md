@@ -37,6 +37,10 @@ Start one subagent on the `worker` model and effort. Brief it with:
 - the repository's house rules (`AGENTS.md`, `CLAUDE.md`, linters) and its test command;
 - the rule that the acceptance tests are fixed: it must not edit, skip, weaken, or
   delete the listed test files, and tests it adds go in new files;
+- the rule that descriptions stay true: where the change makes a comment, a doc
+  comment, or a document listed in 범위 say something the code no longer does, it
+  corrects that in the same change. It never edits `IA.md`; a spec statement that turns
+  out wrong is reported back;
 - what to send back: changed files, the test command and its result, and anything that
   blocked it, in plain text.
 
@@ -71,11 +75,15 @@ change grew beyond what the spec described. Skip it otherwise, and when the user
 `--no-review`.
 
 Start one subagent on the `reviewer` model and effort and have it follow the `review`
-skill against `IA.md` and the current diff; it writes `REVIEW.md` next to `IA.md`. Send each
-`Failed` finding to the worker with its evidence, then rerun step 2 and confirm yourself
-that each one is resolved, and record that in `REVIEW.md` under `### 반영 결과`, starting
-with the line `**미해결 Failed**: <n>` as the `review` skill defines it. Do not review again. Report
-`Warning` findings to the user without acting on them.
+skill against `IA.md` and the current diff; it writes `REVIEW.md` next to `IA.md`. Tell
+it the model and effort it runs on, so its report can name them. Send each `Failed`
+finding to the worker with its evidence, then rerun step 2 and confirm yourself that
+each one is resolved, and record that in `REVIEW.md` under `### 반영 결과` as the `review`
+skill defines it: the line `**미해결 Failed**: <n>`, then one table row per finding. Do
+not review again. Report `Warning` findings to the user without acting on them; when the
+user decides one, update its row. Whatever changes after the review beyond fixing its
+findings — a spec revision, new behavior, a scope change — goes on that section's
+`**리뷰 뒤에 바뀐 것**` line, because no review covers it.
 
 ## 5. Write BUILD.md
 

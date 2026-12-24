@@ -79,6 +79,9 @@ Write in Korean; keep the verdict and severity words, code, and paths as they ar
 
 **판정**: Pass | Pass with warnings | Fail
 
+- 대상: <리뷰한 커밋 범위, 브랜치, 또는 커밋 전 작업 트리>
+- 리뷰어: <모델>, 추론 수준 <수준 또는 "지정 없음">
+
 <무엇을 바꿨고 전체적으로 어떤지 한 문단>
 
 ### 지적사항
@@ -91,7 +94,15 @@ Write in Korean; keep the verdict and severity words, code, and paths as they ar
 
 ### 통과한 관점
 <관점마다 한 줄: 무엇을 확인했고 왜 문제가 없는지>
+
+### 확인하지 못한 것
+<돌리지 않은 테스트·빌드, 보지 못한 데이터·환경, 끝까지 추적하지 못한 경로. 없으면 "없음">
 ```
+
+`리뷰어` names the model and effort that ran the review. A subagent takes them from its
+brief; write only what you know. `### 확인하지 못한 것` is the boundary of the review: a
+lens listed as clean was checked only up to what this section names, so put every limit
+here rather than in the summary paragraph.
 
 Save the report as `REVIEW.md` next to the spec's `IA.md`, overwriting it on a re-review
 of the same work. Without an `IA.md`, save it where the repository keeps documents, in a
@@ -107,8 +118,27 @@ the findings in the conversation.
 
 Only when the user (or the build skill) asks: fix every `Failed` finding, and a
 `Warning` only when it is safe and in scope or the user asks. Make the smallest coherent
-fix, rerun the relevant tests, and confirm the finding's evidence is gone. Add a
-`### 반영 결과` section to `REVIEW.md`. Its first line is `**미해결 Failed**: <n>`, the
-number of `Failed` findings still unresolved, written exactly so because CI reads it;
-below it, mark each finding resolved or explain why not. Never edit acceptance tests to
-make a finding disappear.
+fix, rerun the relevant tests, and confirm the finding's evidence is gone. Never edit
+acceptance tests to make a finding disappear.
+
+Add a `### 반영 결과` section to `REVIEW.md`:
+
+```
+### 반영 결과
+
+**미해결 Failed**: <n>
+
+| 지적 | 처리 | 확인 |
+|---|---|---|
+| [Failed] <제목> | 고침 — <무엇을 바꿨는지> | <고치기 전 실패하고 고친 뒤 통과한 테스트, 또는 실행한 명령> |
+| [Warning] <제목> | 그대로 둠 — <이유와 누가 정했는지> | — |
+
+**리뷰 뒤에 바뀐 것**: <지적 반영 밖에서 바뀐 것: 명세 개정, 새 동작, 범위 변경. 없으면 "없음">
+```
+
+Its first line is `**미해결 Failed**: <n>`, the number of `Failed` findings still
+unresolved, written exactly so because CI reads it. The table has one row per finding,
+`Failed` and `Warning` alike: 처리 is `고침` or `그대로 둠` with what was done or why, and
+a `Warning` nobody has decided yet is `보고함`. The review ran once, so nothing changed
+after it was reviewed; `**리뷰 뒤에 바뀐 것**` tells the reader what changed beyond fixing
+the findings.

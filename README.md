@@ -56,7 +56,7 @@ Each piece of work keeps three documents in one directory, all in Korean:
 |---|---|---|
 | `IA.md` | spec | purpose, scope, decisions, `AC-<n>` criteria, risk grade |
 | `BUILD.md` | build | changed files, how it works, test cases, per-AC results, what is left |
-| `REVIEW.md` | review | verdict, findings with evidence, lenses that passed, how findings were resolved |
+| `REVIEW.md` | review | verdict, reviewer model, findings with evidence, lenses that passed, what was not checked, how each finding was resolved |
 
 ### The spec is the contract
 
@@ -104,13 +104,21 @@ repeated review. See [`evals/bench`](evals/bench/README.md).
 
 ## Changes in 1.2.0
 
-1.2.0 lets each role carry a reasoning effort.
+1.2.0 lets each role carry a reasoning effort, and makes a review say what it did not
+cover.
 
 - A role in `.veriloop.json` can be an object, `{ "model": ..., "effort": ... }`. The
   `spec`, `build`, and `review` skills start that role's subagent at the given effort.
 - A role written as a plain model name works as before, with no effort set. `init`
   recommends leaving effort unset.
 - Once a role is written as an object, everyone who shares the file needs 1.2.0 or later.
+- The worker is told to correct comments and in-scope documents that its change makes
+  untrue, which reviews kept reporting as warnings.
+- `REVIEW.md` names the reviewed target and the reviewer's model and effort, and has a
+  `### 확인하지 못한 것` section for tests not run, data not seen, and paths not traced.
+- `### 반영 결과` is a table with one row per finding (`지적 | 처리 | 확인`), followed by a
+  `**리뷰 뒤에 바뀐 것**` line for changes the single review did not see. The
+  `**미해결 Failed**: <n>` line and `scripts/check.py` are unchanged.
 
 ## Changes in 1.1.0
 
