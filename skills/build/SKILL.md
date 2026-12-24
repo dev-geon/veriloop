@@ -17,6 +17,11 @@ worker's reasoning, and keeps its own context for decisions.
 ## 0. Setup
 
 - If `.veriloop.json` is missing at the repository root, run the `init` skill first.
+- Read the `worker` and `reviewer` roles from `.veriloop.json`. A role is a model name,
+  or an object with `model` and an optional `effort`. Start a role's subagent on its
+  model and, when it has an effort, at that effort; with none, set no effort. If the
+  host cannot set an effort for a subagent, tell the user and continue on the model
+  alone.
 - Find the confirmed `IA.md` (from the user's words or the most recent one for this
   work). If there is none, or it has no acceptance tests, run the `spec` skill and come
   back after the user confirms.
@@ -25,7 +30,7 @@ worker's reasoning, and keeps its own context for decisions.
 
 ## 1. Delegate the implementation
 
-Start one subagent on the `worker` model. Brief it with:
+Start one subagent on the `worker` model and effort. Brief it with:
 
 - the path of `IA.md` and the acceptance test files;
 - the 범위 section: what may and may not change;
@@ -65,8 +70,8 @@ Run one review when 위험 등급 is `높음`, when the user asked for `--review
 change grew beyond what the spec described. Skip it otherwise, and when the user said
 `--no-review`.
 
-Start one subagent on the `reviewer` model and have it follow the `review` skill
-against `IA.md` and the current diff; it writes `REVIEW.md` next to `IA.md`. Send each
+Start one subagent on the `reviewer` model and effort and have it follow the `review`
+skill against `IA.md` and the current diff; it writes `REVIEW.md` next to `IA.md`. Send each
 `Failed` finding to the worker with its evidence, then rerun step 2 and confirm yourself
 that each one is resolved, and record that in `REVIEW.md` under `### 반영 결과`, starting
 with the line `**미해결 Failed**: <n>` as the `review` skill defines it. Do not review again. Report

@@ -23,7 +23,11 @@ tests never reach. Report only what you verified against the code.
   is none, ask the user for the intent in a sentence or two, or offer the `spec` skill.
   Without any statement of intent, skip the spec fidelity lens and say so.
 - If this session wrote the change, run the review in a fresh subagent on the `reviewer`
-  model instead of here, so the reviewer judges the code rather than its author's plan.
+  role instead of here, so the reviewer judges the code rather than its author's plan.
+  The role in `.veriloop.json` is a model name, or an object with `model` and an
+  optional `effort`: start the subagent on that model and, when the role has an effort,
+  at that effort; with none, set no effort. If the host cannot set an effort for a
+  subagent, tell the user and continue on the model alone.
 
 ## 1. Scope
 

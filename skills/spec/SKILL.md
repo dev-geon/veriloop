@@ -143,7 +143,12 @@ criterion with no test named for it.
 
 ## 6. Independent check
 
-Ask one fresh subagent on the `reviewer` model from `.veriloop.json` to check the spec.
+Ask one fresh subagent on the `reviewer` role from `.veriloop.json` to check the spec.
+The role is a model name, or an object with `model` and an optional `effort`: start the
+subagent on that model and, when the role has an effort, at that effort; with none, set
+no effort. If the host cannot set an effort for a subagent, tell the user and continue
+on the model alone.
+
 Give it `IA.md`, the acceptance tests, `references/requirement-quality.md`, and read
 access to the code — not your reasoning. Ask it four things:
 

@@ -21,7 +21,7 @@ those tests pass, and only high-risk changes get a review.
 ## Workflow
 
 ```
-/veriloop:init     choose the worker and reviewer models  (required once per repository)
+/veriloop:init     choose the worker and reviewer models, and optionally their effort  (required once per repository)
 /veriloop:spec     read the code → ask your decisions → IA.md + acceptance tests → you confirm
 /veriloop:build    worker implements → tests pass → acceptance tests unchanged → review if high risk
 /veriloop:review   five-lens review of any diff, standalone or from build
@@ -37,6 +37,18 @@ those tests pass, and only high-risk changes get a review.
 
 The first time any skill runs in a repository without `.veriloop.json`, it runs
 `/veriloop:init` first.
+
+`.veriloop.json` holds the two roles. A role is a model name, or a model with the
+reasoning effort its subagent runs at:
+
+```json
+{
+  "worker": { "model": "sonnet", "effort": "medium" },
+  "reviewer": "inherit"
+}
+```
+
+A role without `effort` runs at the subagent's usual effort.
 
 Each piece of work keeps three documents in one directory, all in Korean:
 
@@ -89,6 +101,16 @@ repeated review. See [`evals/bench`](evals/bench/README.md).
 /plugin marketplace add dev-geon/veriloop
 /plugin install veriloop@veriloop
 ```
+
+## Changes in 1.2.0
+
+1.2.0 lets each role carry a reasoning effort.
+
+- A role in `.veriloop.json` can be an object, `{ "model": ..., "effort": ... }`. The
+  `spec`, `build`, and `review` skills start that role's subagent at the given effort.
+- A role written as a plain model name works as before, with no effort set. `init`
+  recommends leaving effort unset.
+- Once a role is written as an object, everyone who shares the file needs 1.2.0 or later.
 
 ## Changes in 1.1.0
 

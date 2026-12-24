@@ -18,7 +18,7 @@ Claude Code에서 쓰는 **명세 우선 개발** 플러그인입니다.
 ## 워크플로
 
 ```
-/veriloop:init     작업자·리뷰어 모델 지정            (저장소마다 한 번, 필수)
+/veriloop:init     작업자·리뷰어 모델과 추론 수준 지정  (저장소마다 한 번, 필수)
 /veriloop:spec     코드 읽기 → 결정 질문 → IA.md + 수용 테스트 → 사용자 확정
 /veriloop:build    작업자 구현 → 테스트 통과 → 수용 테스트 그대로인지 확인 → 위험 높음이면 리뷰
 /veriloop:review   5개 관점 리뷰. 단독으로도, build 안에서도 씀
@@ -33,6 +33,17 @@ Claude Code에서 쓰는 **명세 우선 개발** 플러그인입니다.
 | 위험 높은 변경 리뷰 | `reviewer` 서브에이전트 | 세션 모델 |
 
 저장소에 `.veriloop.json`이 없으면 어떤 스킬이든 처음 실행할 때 `/veriloop:init`부터 합니다.
+
+`.veriloop.json`에는 두 역할을 적습니다. 역할은 모델 이름 하나로 적거나, 모델과 그 서브에이전트의 추론 수준을 함께 적습니다.
+
+```json
+{
+  "worker": { "model": "sonnet", "effort": "medium" },
+  "reviewer": "inherit"
+}
+```
+
+`effort`가 없는 역할은 서브에이전트의 평소 추론 수준으로 실행합니다.
 
 작업마다 문서 세 개가 한 폴더에 남습니다. 모두 한국어로 씁니다.
 
@@ -74,6 +85,14 @@ Claude Code에서 쓰는 **명세 우선 개발** 플러그인입니다.
 /plugin marketplace add dev-geon/veriloop
 /plugin install veriloop@veriloop
 ```
+
+## 1.2.0 변경 사항
+
+1.2.0은 역할마다 추론 수준을 지정할 수 있게 합니다.
+
+- `.veriloop.json`의 역할을 `{ "model": ..., "effort": ... }` 묶음으로 적을 수 있습니다. `spec`·`build`·`review` 스킬이 그 역할의 서브에이전트를 지정한 추론 수준으로 띄웁니다.
+- 모델 이름 하나로 적은 역할은 전과 같이 추론 수준 없이 동작합니다. `init`은 추론 수준을 비워 두는 쪽을 추천합니다.
+- 역할을 묶음으로 적은 뒤에는 그 파일을 함께 쓰는 모두가 1.2.0 이상이어야 합니다.
 
 ## 1.1.0 변경 사항
 
